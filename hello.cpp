@@ -75,6 +75,19 @@ class Parser {
 
         void advance() {
             getline(myFile, currentLine);
+            if (currentLine[0] == '/' && currentLine[1] == '/') {
+                advance();
+            }
+            int i = 0;
+            if(currentLine[i] == ' ')
+            {
+                currentLine.erase(i,1);
+            } else {
+                i++;
+            }
+            if (currentLine.empty()) {
+                advance();
+            }
             cout << "currentLine in the function" << currentLine << "\n";
         }
 
@@ -90,7 +103,42 @@ class Parser {
             return instructionType;
         }
 
-        
+        string symbol(string instruction) {
+            int i = 0;
+            if(instruction[i] == '(' || instruction[i] == ')' || instruction[i] == '@')
+            {
+                instruction.erase(i,1);
+            } else {
+                i++;
+            }
+            return instruction;
+        }
+
+        string dest(string instruction) {
+            size_t pos = instruction.find("=");
+            string dest_part = instruction.substr(0, pos);
+            return dest_part;
+        }
+
+        string comp(string instruction) {
+            size_t pos = instruction.find("=");
+            size_t jumpPos = instruction.find(";");
+            cout << "pos" << pos << "jumpPos" << jumpPos << "\n";
+            if (jumpPos) {
+                return instruction.substr(pos + 1, jumpPos - pos - 1);
+            } 
+            return instruction.substr(pos + 1);
+        }
+
+        string jump(string instruction) {
+            size_t pos = instruction.find(";");
+            string jump_part = instruction.substr(pos + 1);
+            return jump_part;
+        }
+
+
+
+
 };
 
 std::string translate (std::string row) { //std::string
@@ -164,5 +212,11 @@ int main() {
     cout << "printing currentline in the main" << p.currentLine << "\n";
     p.advance();
     cout << "printing currentline in the main" << p.currentLine << "\n";
+    cout << "\n\n\n\n\n";
+    cout << p.symbol("@3");
+    p.advance();
+    p.advance();
+    p.advance();
+    cout << p.comp("Madsfafd=3adfadf+5");
     return 0;
 }
