@@ -7,6 +7,8 @@
 #include <algorithm>
 #include "utils.h"
 
+using namespace std;
+
 const std::unordered_map<std::string, std::string> jumpTable = {
     {"JGT", "001"},
     {"JEQ", "010"},
@@ -56,6 +58,39 @@ const std::unordered_map<std::string, std::string> compTable = {
     {"M-D", "1000111"},
     {"D&M", "1000000"},
     {"D|M", "1010101"},
+};
+
+class Parser {
+    public:
+        string assemblyText;
+        string myPath;
+        ifstream myFile;
+        string currentLine;
+
+        Parser(const string& path) : myPath(path), myFile(path) {}
+
+        bool hasMoreLines() {
+            return myFile.peek() != EOF;
+        }
+
+        void advance() {
+            getline(myFile, currentLine);
+            cout << "currentLine in the function" << currentLine << "\n";
+        }
+
+        string instructionType() {
+            string instructionType = "L_INSTRUCTION";
+            char firstChar = currentLine.front();
+            if (firstChar == '@') {
+                instructionType = "A_INSTRUCTION";
+            }
+             if (currentLine.find('=') != std::string::npos) {
+                instructionType = "C_INSTRUCTION";
+            }
+            return instructionType;
+        }
+
+        
 };
 
 std::string translate (std::string row) { //std::string
@@ -123,6 +158,11 @@ void read_code() {
 }
 
 int main() {
-    read_code();
+    // read_code();
+
+    Parser p("data/Prog2.asm");
+    cout << "printing currentline in the main" << p.currentLine << "\n";
+    p.advance();
+    cout << "printing currentline in the main" << p.currentLine << "\n";
     return 0;
 }
