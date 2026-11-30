@@ -15,10 +15,11 @@ M=-1
 D=M
 @32
 D=D+A
+(testi)
 @17
 M=D
 @16
-MD=M-1
+DM=M-1
 @10
 D;JGT
 @23
