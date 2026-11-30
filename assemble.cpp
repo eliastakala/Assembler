@@ -188,38 +188,6 @@ class Assembler {
         Parser p{myPath};
         Code c;
 
-        const std::unordered_map<string, int> symbolTable;
-
-        void buildMap() {
-            int i=0;
-            while (p.hasMoreLines()) {
-                p.advance();
-                string current = p.currentLine;
-                string instructionType = p.instructionType();
-                if (instructionType == "L_INSTRUCTION" || instructionType == "A_INSTRUCTION") {
-                    current = p.symbol(current);
-                }
-                if (instructionType == "C_INSTRUCTION") {
-                    string pComp = p.comp(current);
-                    string pDest = p.dest(current);
-                    string pJump = p.jump(current);
-                    string cComp = c.comp(pComp);
-                    string cDest = c.dest(pDest);
-                    string cJump = "000";
-                    if (!pJump.empty()) {
-                        cJump = c.jump(pJump);
-                    }
-
-                    string binaryString = "111" + cComp + cDest + cJump;
-                    WriteFile << binaryString << "\n";
-                } else {
-                    int number = std::stoi(current);
-                    string binaryString = std::bitset<16>(number).to_string();
-                    WriteFile << binaryString << "\n";
-                }
-            }
-        }
-
         void assemble() {
             while (p.hasMoreLines()) {
                 p.advance();
