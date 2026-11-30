@@ -5,7 +5,6 @@
 #include <typeinfo>
 #include <unordered_map>
 #include <algorithm>
-#include "utils.h"
 
 using namespace std;
 
@@ -113,7 +112,7 @@ class Code {
     const std::unordered_map<std::string, std::string> destTable = {
         {"M", "001"},
         {"D", "010"},
-        {"MD", "011"},
+        {"DM", "011"},
         {"A", "100"},
         {"AM", "101"},
         {"AD", "110"},
@@ -158,7 +157,7 @@ class Code {
                 string destString = destTable.at(instruction);
                 return destString;
             }
-            return "";
+            return "000";
         }
 
         string comp(string instruction) {
@@ -174,7 +173,7 @@ class Code {
                 string jumpString = jumpTable.at(instruction);
                 return jumpString;
             }
-            return "";
+            return "000";
         }
 };
 
@@ -203,7 +202,7 @@ class Assembler {
                     string pJump = p.jump(current);
                     string cComp = c.comp(pComp);
                     string cDest = c.dest(pDest);
-                    string cJump = "";
+                    string cJump = "000";
                     if (!pJump.empty()) {
                         cJump = c.jump(pJump);
                     }
@@ -221,8 +220,12 @@ class Assembler {
         }
 };
 
-int main() {
-    Assembler a("Prog.asm");
+int main(int argc, char* argv[]) {
+    if (argc < 2) {
+        cerr << "Insert path argument\n";
+        return 1;
+    }
+    Assembler a(argv[1]);
     a.assemble();
     cout << "Debug: assembly finished!\n";
     return 0;
