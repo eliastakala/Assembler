@@ -1,11 +1,10 @@
-CXX      = clang++
-CXXFLAGS = -std=c++20 -Wall -Wextra -g
-
-hello: hello.cpp trim.cpp utils.h
-	$(CXX) $(CXXFLAGS) hello.cpp trim.cpp -o hello
-
-run: hello
-	./hello
-
 clean:
-	rm -f hello
+	rm -f assemble
+
+compile:
+	g++ -std=c++20 -Wall -Wextra -g assemble.cpp -o assemble
+
+run:
+	./assemble Prog.asm
+
+e2e: compile run
